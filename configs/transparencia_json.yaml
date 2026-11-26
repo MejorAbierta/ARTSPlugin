@@ -71,7 +71,7 @@ report:
       description: Año del primer número.
       operation: doQuery
       params: |
-        SELECT YEAR(MIN(date_published)) AS year
+        SELECT IFNULL(YEAR(MIN(date_published)), 0) AS year
         FROM issues;
       output:
         fields: 
@@ -114,7 +114,7 @@ report:
         SELECT 
           COUNT(CASE WHEN s.status = 3 THEN 1 END) AS aceptados,
           COUNT(*) AS total,
-          ROUND((COUNT(CASE WHEN s.status = 3 THEN 1 END) / COUNT(*)) * 100, 2) AS tasa_aceptacion_porcentaje
+          IFNULL(ROUND((COUNT(CASE WHEN s.status = 3 THEN 1 END) / COUNT(*)) * 100, 2), 0) AS tasa_aceptacion_porcentaje
         FROM submissions s;
 
     #Articles refused: Artículos rechazados en el último año.
@@ -154,7 +154,7 @@ report:
     - id : media_revisores
       operation: doQuery
       params: |
-        SELECT AVG(revisores_por_articulo) AS media_revisores
+        SELECT IFNULL(AVG(revisores_por_articulo), 0) AS media_revisores
         FROM (
           SELECT submission_id, COUNT(DISTINCT reviewer_id) AS revisores_por_articulo
           FROM review_assignments
@@ -167,7 +167,7 @@ report:
       operation: doQuery
       params: |
         SELECT 
-          100.0 * SUM(CASE WHEN date_completed <= date_due THEN 1 ELSE 0 END) / COUNT(*) AS porcentaje_revisiones_en_plazo
+          IFNULL(100.0 * SUM(CASE WHEN date_completed <= date_due THEN 1 ELSE 0 END) / COUNT(*), 0) AS porcentaje_revisiones_en_plazo
         FROM review_assignments
         WHERE date_completed IS NOT NULL
           AND date_due IS NOT NULL;
@@ -176,7 +176,7 @@ report:
       description: Tiempo medio de revisión
       operation: doQuery
       params: | 
-        SELECT AVG(DATEDIFF(ed.date_decided, s.date_submitted)) AS tiempo_medio_revision_dias
+        SELECT IFNULL(AVG(DATEDIFF(ed.date_decided, s.date_submitted)), 0) AS tiempo_medio_revision_dias
         FROM submissions s
         JOIN edit_decisions ed ON s.submission_id = ed.submission_id
         WHERE s.date_submitted IS NOT NULL
