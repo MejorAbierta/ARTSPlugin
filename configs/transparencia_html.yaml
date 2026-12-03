@@ -109,7 +109,7 @@ report:
         SELECT i.issue_id,
               COUNT(s.submission_id) AS submissions_per_issue
         FROM issues i
-        LEFT JOIN publications p ON  p.publication_id = ig.publication_id
+        LEFT JOIN publications p ON  p.publication_id = i.issue_id
         LEFT JOIN submissions s ON s.submission_id = p.submission_id
         GROUP BY i.issue_id;
       output:
@@ -170,7 +170,8 @@ report:
       params: |
         SELECT 
           AVG(DATEDIFF(date_published, date_submitted)) AS tiempo_medio_publicacion_dias
-        FROM submissions
+        FROM submissions s
+        JOIN publications p ON p.submission_id = s.submission_id
         WHERE date_published IS NOT NULL
           AND date_submitted IS NOT NULL;
 
