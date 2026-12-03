@@ -33,7 +33,7 @@
 		}
 	</style>
 
-	{debug}
+	{*/ use {debug} tag to see the data fields /*}
 
 	<table>
 		<thead>
@@ -127,7 +127,7 @@
 
 		<tr>
 			<td>Keywords mas usadas</td>
-			<td>{$data.Keywords.keyword_text}</td>
+			<td>{$data.Keywords->keyword_text}</td>
 		</tr>
 
 		<tr>
@@ -163,7 +163,7 @@
 		</thead>
 		<tr>
 			<td>Año del primer número.</td>
-			<td>{$data.firstyear.0.year}</td>
+			<td>{$data.firstyear->year}</td>
 
 		</tr>
 
@@ -190,7 +190,7 @@
 
 		<tr>
 			<td>Tasa de aceptación.</td>
-			<td>{$data.tasa_aceptacion.tasa_aceptacion_porcentaje}</td>
+			<td>{$data.tasa_aceptacion->tasa_aceptacion_porcentaje}</td>
 		</tr>
 
 		<tr>
