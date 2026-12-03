@@ -28,7 +28,6 @@ class ArtsHandler extends APIHandler
     use \APP\plugins\generic\arts\traits\FilterTrait;
     use \APP\plugins\generic\arts\traits\UtilityTrait;
     use \APP\plugins\generic\arts\traits\ReportTrait;
-    use \APP\plugins\generic\arts\traits\AnnouncementTrait;
     use \APP\plugins\generic\arts\traits\IssuesTrait;
     use \APP\plugins\generic\arts\traits\SectionTrait;
 
