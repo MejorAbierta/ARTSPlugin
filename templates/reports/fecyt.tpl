@@ -47,15 +47,18 @@
 	</br> DECLINED : {$data.STATUS_DECLINED.0.count}
 	</br> SCHEDULED : {$data.STATUS_SCHEDULED.0.count}
 
-	</br></br><b> Authors data </b>
-	<table>
-		<tr>
-			<th>Affiliation</th>
-			<th>Family Name</th>
-			<th>Given Name</th>
-		</tr>
-		{call name="detailUser" data=$data.Export_author_data}
-	</table>
+	</br>
+	{if $data.Export_author_data|default:[]|@count > 0}
+		</br><b> Authors data </b>
+		<table>
+			<tr>
+				<th>Affiliation</th>
+				<th>Family Name</th>
+				<th>Given Name</th>
+			</tr>
+			{call name="detailUser" data=$data.Export_author_data}
+		</table>
+	{/if}
 
 	{if $data.Export_reviewer_data|default:[]|@count > 0}
 		</br> <b> Reviewers data</b> </br>
