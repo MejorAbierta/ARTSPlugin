@@ -26,7 +26,6 @@ trait IssuesTrait
         $data = $data->getMany();
 
 
-        $result = [];
         foreach ($data as $key => $item) {
             //echo json_encode($item->_data["id"]);
             $item->_data["submissions"] = Repo::submission()
@@ -36,8 +35,6 @@ trait IssuesTrait
                 ->filterByStatus([PKPSubmission::STATUS_PUBLISHED])
                 ->orderBy('seq', 'ASC')
                 ->getMany();
-
-            $result[] = $item;
         }
 
         if ($fromyaml == null) {

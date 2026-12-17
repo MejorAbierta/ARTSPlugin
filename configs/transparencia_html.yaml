@@ -109,7 +109,7 @@ report:
         SELECT i.issue_id,
               COUNT(s.submission_id) AS submissions_per_issue
         FROM issues i
-        LEFT JOIN publications p ON  p.publication_id = ig.publication_id
+        LEFT JOIN publications p ON  p.publication_id = i.issue_id
         LEFT JOIN submissions s ON s.submission_id = p.submission_id
         GROUP BY i.issue_id;
       output:
@@ -140,6 +140,8 @@ report:
           COUNT(*) AS total,
           ROUND((COUNT(CASE WHEN s.status = 3 THEN 1 END) / COUNT(*)) * 100, 2) AS tasa_aceptacion_porcentaje
         FROM submissions s;
+      output:
+        fields:
 
     - id: articles_refused
       description: Articles refused
@@ -170,9 +172,12 @@ report:
       params: |
         SELECT 
           AVG(DATEDIFF(date_published, date_submitted)) AS tiempo_medio_publicacion_dias
-        FROM submissions
+        FROM submissions s
+        JOIN publications p ON p.submission_id = s.submission_id
         WHERE date_published IS NOT NULL
           AND date_submitted IS NOT NULL;
+      output:
+        fields:
 
     - id: Formato de las galeradas
       description: Formato de las galeradas
@@ -191,6 +196,8 @@ report:
           FROM review_assignments
           GROUP BY submission_id
         ) AS revisores_articulos;
+      output:
+        fields:
 
     - id : porcentaje_revisiones
       description: porcentaje de revisiones contempladas en plazo 
@@ -201,6 +208,8 @@ report:
         FROM review_assignments
         WHERE date_completed IS NOT NULL
           AND date_due IS NOT NULL;
+      output:
+        fields:
 
     - id : media_revision
       description: Tiempo medio de revisión
@@ -212,6 +221,8 @@ report:
         WHERE s.date_submitted IS NOT NULL
           AND ed.date_decided IS NOT NULL
           AND ed.decision IN (2, 3, 4); 
+      output:
+        fields:
 
     - id: total de descargas de galeradas
       description: cantidad articulos en el ultimo numero
@@ -221,6 +232,8 @@ report:
                 *
             FROM
                 submissions;
+      output:
+        fields:
 
 
     - id: DOI del journal
@@ -231,6 +244,8 @@ report:
               FROM publication_settings ps
               JOIN submissions s ON ps.publication_id = s.current_publication_id
               WHERE ps.setting_name = 'pub-id::doi';
+      output:
+        fields:
 
     - id: OAI del journal
       description: OAI del journal

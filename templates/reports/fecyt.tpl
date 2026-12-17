@@ -39,7 +39,7 @@
 	{*/ use data.id to get the data returned in the configured yaml /*}
 
 	</br><b>About</b>
-	{$data.about.en}
+	{$data.about[$primaryLocale]}
 
 	<b>Submissions:</b></br>
 	</br> QUEUED : {$data.STATUS_QUEUED.0.count}
@@ -47,15 +47,18 @@
 	</br> DECLINED : {$data.STATUS_DECLINED.0.count}
 	</br> SCHEDULED : {$data.STATUS_SCHEDULED.0.count}
 
-	</br></br><b> Authors data </b>
-	<table>
-		<tr>
-			<th>Affiliation</th>
-			<th>Family Name</th>
-			<th>Given Name</th>
-		</tr>
-		{call name="detailUser" data=$data.Export_author_data}
-	</table>
+	</br>
+	{if $data.Export_author_data|default:[]|@count > 0}
+		</br><b> Authors data </b>
+		<table>
+			<tr>
+				<th>Affiliation</th>
+				<th>Family Name</th>
+				<th>Given Name</th>
+			</tr>
+			{call name="detailUser" data=$data.Export_author_data}
+		</table>
+	{/if}
 
 	{if $data.Export_reviewer_data|default:[]|@count > 0}
 		</br> <b> Reviewers data</b> </br>
@@ -88,28 +91,28 @@
 	{if $data.Export_journal_identification_data|default:[]|@count > 0}
 		</br></br> <b>Journal identification</b> </br>
 
-		{$data.Export_journal_identification_data.name.en}
+		{$data.Export_journal_identification_data.name[$primaryLocale]}
 		</br>
 	{/if}
 
 	{if $data.Export_information_from_the_article_submission_page|default:[]|@count > 0}
 		</br>
 		<b>Author Guidelines</b> </br>
-		{$data.Export_information_from_the_article_submission_page['authorGuidelines']['en']}
+		{$data.Export_information_from_the_article_submission_page['authorGuidelines'][$primaryLocale]}
 		<b>Submission Checklist</b> </br>
-		{$data.Export_information_from_the_article_submission_page['submissionChecklist']['en']}
+		{$data.Export_information_from_the_article_submission_page['submissionChecklist'][$primaryLocale]}
 		<b>Privacy Statement</b> </br>
-		{$data.Export_information_from_the_article_submission_page['privacyStatement']['en']}
+		{$data.Export_information_from_the_article_submission_page['privacyStatement'][$primaryLocale]}
 		</br>
 	{/if}
 
 	{if $data.Export_information_from_the_article_submission_page_2|default:[]|@count > 0}
 		</br>
 		<b>Title</b></br>
-		{$data.Export_information_from_the_article_submission_page_2['title']['en']}</br>
+		{$data.Export_information_from_the_article_submission_page_2['title'][$primaryLocale]}</br>
 		</br>
 		<b>Policy</b></br>
-		{$data.Export_information_from_the_article_submission_page_2['policy']['en']}</br>
+		{$data.Export_information_from_the_article_submission_page_2['policy'][$primaryLocale]}</br>
 
 	{/if}
 
@@ -158,9 +161,9 @@
 
 			{if $item['id']}
 				<tr>
-					<td>{$item['affiliation']['en']}</td>
-					<td>{$item['familyName']['en']}</td>
-					<td>{$item['givenName']['en']}</td>
+					<td>{$item['affiliation'][$primaryLocale]}</td>
+					<td>{$item['familyName'][$primaryLocale]}</td>
+					<td>{$item['givenName'][$primaryLocale]}</td>
 				</tr>
 
 			{else}
