@@ -81,7 +81,9 @@ class ArtsReportGenerator
                 } else {
                     $res = $filtered;
                 }
-
+                if(count($res)==1){
+                    $res = $res[array_key_first($res)];
+                }
                 switch ($yaml['report']['config']['format']) {
                     case 'csv':
                         $values[$data['id']] = json_to_csv_string(json_encode($res));

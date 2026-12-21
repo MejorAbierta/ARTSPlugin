@@ -32,7 +32,6 @@
 			margin: auto;
 		}
 	</style>
-
 	{*/ use {debug} tag to see the data fields /*}
 
 	<table>
@@ -46,12 +45,12 @@
 
 		<tr>
 			<td>Nombre de la revista</td>
-			<td>{$data.journalIdentity.name[$primaryLocale]}</td>
+			<td>{$data.journalIdentity.name.$primaryLocale}</td>
 		</tr>
 
 		<tr>
 			<td>Abreviación</td>
-			<td>{$data.journalIdentity.abbreviation[$primaryLocale]}</td>
+			<td>{$data.journalIdentity.abbreviation.$primaryLocale}</td>
 		</tr>
 
 		<tr>
@@ -71,7 +70,7 @@
 
 		<tr>
 			<td>Descripción</td>
-			<td>{$data.journalIdentity.description[$primaryLocale]}</td>
+			<td>{$data.journalIdentity.description.$primaryLocale}</td>
 		</tr>
 
 		<tr>
@@ -106,17 +105,17 @@
 
 		<tr>
 			<td>Acceso a la revista</td>
-			<td>{$data.journalPreferences.openAccessPolicy[$primaryLocale]}</td>
+			<td>{$data.journalPreferences.openAccessPolicy.$primaryLocale}</td>
 		</tr>
 
 		<tr>
 			<td>Categorias</td>
-			<td>{$data.category.title[$primaryLocale]}</td>
+			<td>{$data.category.title.$primaryLocale}</td>
 		</tr>
 
 		<tr>
 			<td>Secciones</td>
-			<td>{$data.section.title[$primaryLocale]}</td>
+			<td>{$data.section.title.$primaryLocale}</td>
 		</tr>
 
 		<tr>
@@ -227,7 +226,7 @@
 
 		<tr>
 			<td>Tiempo medio de revisión</td>
-			<td>{$data.media_revision.tiempo_medio_revision_dias}</td>
+			<td>{$data.media_revision}</td>
 		</tr>
 		
 	</table>

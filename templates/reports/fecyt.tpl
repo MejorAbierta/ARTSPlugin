@@ -42,10 +42,10 @@
 	{$data.about[$primaryLocale]}
 
 	<b>Submissions:</b></br>
-	</br> QUEUED : {$data.STATUS_QUEUED.0.count}
-	</br> PUBLISHED : {$data.STATUS_PUBLISHED.0.count}
-	</br> DECLINED : {$data.STATUS_DECLINED.0.count}
-	</br> SCHEDULED : {$data.STATUS_SCHEDULED.0.count}
+	</br> QUEUED : {$data.STATUS_QUEUED.0.count|default:0}
+	</br> PUBLISHED : {$data.STATUS_PUBLISHED.0.count|default:0}
+	</br> DECLINED : {$data.STATUS_DECLINED.0.count|default:0}
+	</br> SCHEDULED : {$data.STATUS_SCHEDULED.0.count|default:0}
 
 	</br>
 	{if $data.Export_author_data|default:[]|@count > 0}
