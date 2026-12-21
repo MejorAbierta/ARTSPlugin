@@ -126,7 +126,7 @@
 
 		<tr>
 			<td>Keywords mas usadas</td>
-			<td>{$data.Keywords->keyword_text}</td>
+			<td>{call name="detailKeywords" data=$data.Keywords}</td>
 		</tr>
 
 		<tr>
@@ -260,7 +260,7 @@
 {function name="detailKeywords" data=[]}
 	<ul>
 		{foreach from=$data item=item key=key name=name}
-			<li>{$item.keyword_text}</li>
+			<li>{$item->keyword_text}</li>
 		{/foreach}
 	</ul>
 {/function}
