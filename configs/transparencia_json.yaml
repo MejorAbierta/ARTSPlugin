@@ -4,6 +4,7 @@ report:
     name: Transparencia JSON
     authorization: admin
     format: json
+    description: Report about status journal raw
 
   data:
 
