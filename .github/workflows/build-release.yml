@@ -1,0 +1,51 @@
+name: Build a release by tagging a new version
+
+on:
+  push:
+    tags:
+      - v**
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Validate composer.json and composer.lock
+      run: composer validate --no-check-publish
+
+    - name: Cache Composer packages
+      id: composer-cache
+      uses: actions/cache@v3
+      with:
+        path: vendor
+        key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-php-
+
+    - name: Install dependencies
+      run: composer install --prefer-dist --no-progress
+
+    - name: Create build dir
+      run: mkdir -p build/
+
+    - name: Make a tarball
+      run: tar czf build/arts.tar.gz --exclude=".git*" --exclude="build" .
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v7
+      with:
+        path: build/arts.tar.gz
+        archive: false
+
+    - name: Release version
+      uses: softprops/action-gh-release@v3
+      with:
+        files: build/arts.tar.gz
+        name: ARTS plugin - PKP OJS
+        generate_release_notes: true

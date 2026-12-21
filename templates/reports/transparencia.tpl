@@ -33,7 +33,7 @@
 		}
 	</style>
 
-	{debug}
+	{*/ use {debug} tag to see the data fields /*}
 
 	<table>
 		<thead>
@@ -46,12 +46,12 @@
 
 		<tr>
 			<td>Nombre de la revista</td>
-			<td>{$data.journalIdentity.name.en}</td>
+			<td>{$data.journalIdentity.name[$primaryLocale]}</td>
 		</tr>
 
 		<tr>
 			<td>Abreviación</td>
-			<td>{$data.journalIdentity.abbreviation.en}</td>
+			<td>{$data.journalIdentity.abbreviation[$primaryLocale]}</td>
 		</tr>
 
 		<tr>
@@ -71,7 +71,7 @@
 
 		<tr>
 			<td>Descripción</td>
-			<td>{$data.journalIdentity.description.en}</td>
+			<td>{$data.journalIdentity.description[$primaryLocale]}</td>
 		</tr>
 
 		<tr>
@@ -106,17 +106,17 @@
 
 		<tr>
 			<td>Acceso a la revista</td>
-			<td>{$data.journalPreferences.openAccessPolicy.en}</td>
+			<td>{$data.journalPreferences.openAccessPolicy[$primaryLocale]}</td>
 		</tr>
 
 		<tr>
 			<td>Categorias</td>
-			<td>{$data.category.title.en}</td>
+			<td>{$data.category.title[$primaryLocale]}</td>
 		</tr>
 
 		<tr>
 			<td>Secciones</td>
-			<td>{$data.section.title.en}</td>
+			<td>{$data.section.title[$primaryLocale]}</td>
 		</tr>
 
 		<tr>
@@ -127,7 +127,7 @@
 
 		<tr>
 			<td>Keywords mas usadas</td>
-			<td>{$data.Keywords.keyword_text}</td>
+			<td>{$data.Keywords->keyword_text}</td>
 		</tr>
 
 		<tr>
@@ -163,7 +163,7 @@
 		</thead>
 		<tr>
 			<td>Año del primer número.</td>
-			<td>{$data.firstyear.0.year}</td>
+			<td>{$data.firstyear->year}</td>
 
 		</tr>
 
@@ -190,7 +190,7 @@
 
 		<tr>
 			<td>Tasa de aceptación.</td>
-			<td>{$data.tasa_aceptacion.tasa_aceptacion_porcentaje}</td>
+			<td>{$data.tasa_aceptacion->tasa_aceptacion_porcentaje}</td>
 		</tr>
 
 		<tr>

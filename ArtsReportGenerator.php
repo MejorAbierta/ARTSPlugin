@@ -76,7 +76,7 @@ class ArtsReportGenerator
                     $filtered = (array) $filtered;
                 }
 
-                if (array_key_exists(0, $filtered)) {
+                if (is_array($filtered) && array_key_exists(0, $filtered)) {
                     $res = array_values($filtered);
                 } else {
                     $res = $filtered;
@@ -159,9 +159,6 @@ class ArtsReportGenerator
                     $result[] = $row;
                 }
             }
-        }
-        if (count($result) == 1) {
-            return $result[0];
         }
         return $result;
     }
