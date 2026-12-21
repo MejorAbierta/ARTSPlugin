@@ -223,14 +223,12 @@ report:
                 submissions;
 
 
-    - id: DOI del journal
+    - id: journal_doi
       description: DOI del journal
-      operation: doQuery
-      params: |
-              SELECT s.submission_id, ps.setting_value AS doi
-              FROM publication_settings ps
-              JOIN submissions s ON ps.publication_id = s.current_publication_id
-              WHERE ps.setting_name = 'pub-id::doi';
+      operation: journalIdentity
+      params: 
+      output:
+        fields: doiPrefix
 
     - id: OAI del journal
       description: OAI del journal

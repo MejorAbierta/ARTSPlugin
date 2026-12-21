@@ -227,7 +227,7 @@
 
 		<tr>
 			<td>Tiempo medio de revisión</td>
-			<td>{$data.media_revision}</td>
+			<td>{$data.media_revision.tiempo_medio_revision_dias}</td>
 		</tr>
 		
 	</table>
@@ -240,7 +240,7 @@
 		</thead>
 		<tr>
 			<td>DOI de la revista</td>
-			<td>{$data.journal_doi}</td>
+			<td>{$data.journal_doi.doiPrefix}</td>
 
 		</tr>
 

@@ -35,7 +35,9 @@ class ArtsReportGenerator
         $values = [];
 
         foreach ($yaml['report']['data'] as $data) {
-            if ($data['output']['fields'] == null) {
+            if(!array_key_exists('output', $data)){
+                $fields = [];
+            }else if ($data['output']['fields'] == null) {
                 $fields = [];
             } else {
                 $fields = explode(",", $data['output']['fields']);
@@ -70,6 +72,9 @@ class ArtsReportGenerator
             }
             if ($filtered != "No data") {
                 $res = null;
+                if (!is_array($filtered)) {
+                    $filtered = (array) $filtered;
+                }
 
                 if (array_key_exists(0, $filtered)) {
                     $res = array_values($filtered);
