@@ -33,6 +33,10 @@ class ArtsReportGenerator
         }
 
         $values = [];
+        if ($yaml['report']['config']['input'] != null) {
+            $filePath = dirname(__FILE__, 1) .'/'. $yaml['report']['config']['input'];
+            $values = json_decode(file_get_contents($filePath), true);
+        }else{
 
         foreach ($yaml['report']['data'] as $data) {
             if(!array_key_exists('output', $data)){
@@ -93,6 +97,7 @@ class ArtsReportGenerator
                         break;
                 }
             }
+        }
         }
         $simpleName = str_replace(" ", "_", $yaml['report']['config']['name']);
         switch ($yaml['report']['config']['format']) {
