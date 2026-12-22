@@ -33,13 +33,22 @@ trait UserTrait {
             ->getCollector()
             ->filterByRoleIds([Role::ROLE_ID_REVIEWER]);
 
-        if (is_string($args)) {
+        if (is_string($args) || (is_array($args) && isset($args[0]) && (str_contains((string) $args[0], '=') || (count($args) === 2 && !is_numeric($args[0]))))) {
             $this->initFilter($args, $data);
         } else if (isset($args[0])) {
             $data->filterByUserIds([$args[0]]);
         }
 
         $data = $data->getMany();
+
+        foreach ($this->customfilters as $customFilter) {
+            if (strtolower($customFilter[0]) === 'year') {
+                $data = $this->filterReviewersByYear($data, $customFilter[1]);
+            } else {
+                $data = $this->filterBy($data, $customFilter[0], $customFilter[1]);
+            }
+        }
+        $this->customfilters = [];
 
         if ($fromyaml == null) {
             header('content-type: text/json');

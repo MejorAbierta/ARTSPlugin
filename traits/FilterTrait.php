@@ -249,6 +249,59 @@ trait FilterTrait
         return $result;
     }
 
+    function filterReviewersByYear($reviewers, $year)
+    {
+        $result = [];
+        $contextId = $this->getJournalId();
+
+        foreach ($reviewers as $reviewer) {
+            $reviewerId = is_object($reviewer) && method_exists($reviewer, 'getId')
+                ? $reviewer->getId()
+                : ((array) $reviewer)['_data']['id'] ?? ((array) $reviewer)['id'] ?? null;
+
+            if ($reviewerId === null) {
+                continue;
+            }
+
+            $assignments = \APP\facades\Repo::reviewAssignment()
+                ->getCollector()
+                ->filterByContextIds([$contextId])
+                ->filterByReviewerIds([$reviewerId])
+                ->getMany();
+
+            foreach ($assignments as $assignment) {
+                $submissionId = $assignment->getSubmissionId();
+                if ($submissionId === null) {
+                    continue;
+                }
+
+                $publications = \APP\facades\Repo::publication()
+                    ->getCollector()
+                    ->filterBySubmissionIds([$submissionId])
+                    ->getMany();
+
+                foreach ($publications as $publication) {
+                    $issueId = $publication->getData('issueId');
+                    if ($issueId !== null) {
+                        $issue = \APP\facades\Repo::issue()->get($issueId);
+                        if ($issue && (string) $issue->getData('year') === (string) $year) {
+                            $result[] = $reviewer;
+                            continue 3;
+                        }
+                    }
+
+                    $datePublished = $publication->getData('datePublished');
+                    if ($datePublished && substr((string) $datePublished, 0, 4) === (string) $year) {
+                        $result[] = $reviewer;
+                        continue 3;
+                    }
+                }
+            }
+        }
+
+        return $result;
+    }
+
     function filterByDate()
     {
     }
