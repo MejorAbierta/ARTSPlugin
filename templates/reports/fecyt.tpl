@@ -124,9 +124,18 @@
 
 	{if $data.Export_editorial_flow_of_the_selected_submission_reviews|default:[]|@count > 0}
 		</br></br> <b>Editorial flow reviews</b> </br>
-
-		{$data.Export_editorial_flow_of_the_selected_submission_reviews}
-		</br>
+		<table>
+			<tr>
+				<th>Reviewer Full Name</th>
+				<th>Recommendation</th>
+				<th>Quality</th>
+				<th>Round</th>
+				<th>Step</th>
+				<th>Review Method</th>
+				<th>Submission ID</th>
+			</tr>	
+		{call name="detailEventLogReview" data=$data.Export_editorial_flow_of_the_selected_submission_reviews}
+		</table>
 	{/if}
 
 	{if $data.Export_editorial_flow_of_the_selected_submission_eventlogs|default:[]|@count > 0}
@@ -147,7 +156,7 @@
 
 		<div>{$data|json_encode|escape:'html'|replace:",":", "}</div>
 		{foreach from=$data item=item key=key name=name}
-			{if substr(var_export($item, true), 0, 5) === 'array'}{* is array *}
+			{if is_array($item)}{* is array *}
 				{call name="detailUrls" data=$item title=$key}
 			{else}
 				</br>
@@ -160,14 +169,15 @@
 		{foreach from=$data item=$item key=$key}
 
 			{if $item['id']}
+				{if {$item['familyName'][$primaryLocale]} || {$item['givenName'][$primaryLocale]}}
 				<tr>
 					<td>{$item['affiliation'][$primaryLocale]}</td>
 					<td>{$item['familyName'][$primaryLocale]}</td>
 					<td>{$item['givenName'][$primaryLocale]}</td>
 				</tr>
-
+				{/if}
 			{else}
-				{if substr(var_export($item, true), 0, 5) === 'array'}{* is array *}
+				{if is_array($item)}{* is array *}
 					{call name="detailUser" data=$item title=$key}
 				{/if}
 			{/if}
@@ -178,17 +188,23 @@
 	{function name="detailIssue" data=[] title=""}
 		{foreach from=$data item=$item key=$key}
 
-			{if $item.volume}
-				<tr>
-					<td>{$item.volume}</td>
-					<td>{$item.number}</td>
-					<td>{$item.year}</td>
-				</tr>
-
-			{else}
-				{if substr(var_export($item, true), 0, 5) === 'array'}{* is array *}
+			{if is_array($item)}
+				{if isset($item.volume)}
+					<tr>
+						<td>{$item.volume|escape}</td>
+						<td>{$item.number|default:''|escape}</td>
+						<td>{$item.year|default:''|escape}</td>
+					</tr>
+				{else}
 					{call name="detailIssue" data=$item title=$key}
 				{/if}
+			{else}
+				<tr>
+					<td>{$data.volume|escape}</td>
+					<td>{$data.number|default:''|escape}</td>
+					<td>{$data.year|default:''|escape}</td>
+				</tr>
+				{break}
 			{/if}
 
 		{/foreach}
@@ -205,7 +221,7 @@
 				</tr>
 
 			{else}
-				{if substr(var_export($item, true), 0, 5) === 'array'}{* is array *}
+				{if is_array($item)}{* is array *}
 					{call name="detailEventLog" data=$item title=$key}
 				{/if}
 			{/if}
@@ -213,6 +229,27 @@
 		{/foreach}
 	{/function}
 
+		{function name="detailEventLogReview" data=[] title=""}
+		{foreach from=$data item=$item key=$key}
+			{if $item['id']}
+				<tr>
+					<td>{$item['reviewerFullName']}</td>
+					<td>{$item['recommendation']}</td>
+					<td>{$item['quality']}</td>
+					<td>{$item['round']}</td>
+					<td>{$item['step']}</td>
+					<td>{$item['reviewMethod']}</td>
+					<td>{$item['submissionId']}</td>
+				</tr>
+
+			{else}
+				{if is_array($item)}{* is array *}
+					{call name="detailEventLogReview" data=$item title=$key}
+				{/if}
+			{/if}
+
+		{/foreach}
+	{/function}
 
 </div><!-- .page -->
 </br>
