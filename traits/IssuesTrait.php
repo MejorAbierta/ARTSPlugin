@@ -17,7 +17,7 @@ trait IssuesTrait
             ->filterByContextIds([$contextId]);
 
         //is string when recived from yaml
-        if (is_string($args)) {
+        if (is_string($args) || (is_array($args) && isset($args[0]) && (str_contains((string) $args[0], '=') || (count($args) === 2 && !is_numeric($args[0]))))) {
 
             $this->initFilter($args, $data);
         } else if (isset($args[0])) {
@@ -25,6 +25,12 @@ trait IssuesTrait
         }
         $data = $data->getMany();
 
+        if (count($this->customfilters) > 0) {
+            foreach ($this->customfilters as $customFilter) {
+                $data = $this->filterBy($data, $customFilter[0], $customFilter[1]);
+            }
+            $this->customfilters = [];
+        }
 
         foreach ($data as $key => $item) {
             //echo json_encode($item->_data["id"]);

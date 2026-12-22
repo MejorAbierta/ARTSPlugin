@@ -22,6 +22,13 @@ trait SubmissionTrait
         }
 
         $data = $data->getMany();
+
+        if (count($this->customfilters) > 0) {
+            foreach ($this->customfilters as $customFilter) {
+                $data = $this->filterBy($data, $customFilter[0], $customFilter[1]);
+            }
+            $this->customfilters = [];
+        }
         /*
         $filteredElements = $submissions->filter(function ($element) {
             return $element->getData("dateSubmitted") >= date("", 1741873765);

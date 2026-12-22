@@ -137,11 +137,18 @@ trait UtilityTrait
 
     private function processRepoRequest($collector, $args, $fromyaml = null)
     {
-        if (is_string($args)) {
+        if (is_string($args) || is_array($args)) {
             $this->initFilter($args, $collector);
         }
 
         $data = $collector->getMany();
+
+        if (count($this->customfilters) > 0) {
+            foreach ($this->customfilters as $customFilter) {
+                $data = $this->filterBy($data, $customFilter[0], $customFilter[1]);
+            }
+            $this->customfilters = [];
+        }
 
         if ($fromyaml == null) {
             header('content-type: text/json');
