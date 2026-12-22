@@ -15,7 +15,11 @@ trait FilterTrait
         $paramsFormated = $paramparts;
         switch ($fun) {
             case 'year':                                        //issues
-                $data->filterByYears($paramsFormated);
+                if (is_callable([$data, 'filterByYears'])) {
+                    $data->filterByYears($paramsFormated);
+                } else {
+                    $this->customfilters[] = [$fun, $param];
+                }
                 break;
             case 'published':                                   //issues
                 $data->filterByPublished($param == "true");

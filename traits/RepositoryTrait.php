@@ -112,24 +112,65 @@ trait RepositoryTrait
             $ids = [$args[0]];
         }
 
+        $eventLogYearFilters = [];
+        $submissionFilters = [];
+        foreach ($this->customfilters as $customFilter) {
+            if (strtolower($customFilter[0]) === 'year') {
+                $eventLogYearFilters[] = $customFilter;
+            } else {
+                $submissionFilters[] = $customFilter;
+            }
+        }
+
         $data = $data->getMany();
 
-        if (count($this->customfilters) > 0) {
-            foreach ($this->customfilters as $key => $value) {
-                $data = $this->filterBy($data, $value[0], $value[1]);
+        if (count($submissionFilters) > 0) {
+            foreach ($submissionFilters as $customFilter) {
+                $data = $this->filterBy($data, $customFilter[0], $customFilter[1]);
             }
-            $this->customfilters = [];
         }
+        $this->customfilters = [];
 
         $ids = [];
         foreach ($data as $obj) {
-            $ids[] = $obj['_data']['id'];
+            if (is_object($obj) && method_exists($obj, 'getId')) {
+                $ids[] = $obj->getId();
+                continue;
+            }
+
+            $submission = (array) $obj;
+            $submissionId = $submission['_data']['id'] ?? $submission['id'] ?? null;
+            if ($submissionId !== null) {
+                $ids[] = $submissionId;
+            }
         }
 
         $data = Repo::eventLog()
             ->getCollector()
             ->filterByAssoc(Application::ASSOC_TYPE_SUBMISSION, $ids)
             ->getMany();
+
+        foreach ($eventLogYearFilters as $yearFilter) {
+            $years = array_map('trim', explode(',', (string) $yearFilter[1]));
+            $filteredEventLogs = [];
+
+            foreach ($data as $eventLog) {
+                if (is_object($eventLog) && method_exists($eventLog, 'getData')) {
+                    $dateLogged = $eventLog->getData('dateLogged');
+                } else {
+                    $eventLogArray = (array) $eventLog;
+                    $dateLogged = $eventLogArray['_data']['dateLogged']
+                        ?? $eventLogArray['dateLogged']
+                        ?? null;
+                }
+
+                if ($dateLogged !== null && in_array(substr((string) $dateLogged, 0, 4), $years, true)) {
+                    $filteredEventLogs[] = $eventLog;
+                }
+            }
+
+            $data = $filteredEventLogs;
+        }
 
         if ($fromyaml == null) {
             header('content-type: text/json');
