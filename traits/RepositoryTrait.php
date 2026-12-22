@@ -58,31 +58,63 @@ trait RepositoryTrait
             ->getCollector()
             ->filterByContextIds([$contextId]);
 
-        if (is_string($args)) {
+        if (is_string($args) || is_array($args)) {
             $this->initFilter($args, $data);
         } else if (isset($args[0])) {
             $data->filterByIssueIds([$args[0]]);
         }
 
+        $reviewYearFilters = [];
+        $submissionFilters = [];
+        foreach ($this->customfilters as $customFilter) {
+            if (strtolower($customFilter[0]) === 'year') {
+                $reviewYearFilters[] = $customFilter;
+            } else {
+                $submissionFilters[] = $customFilter;
+            }
+        }
+
         $data = $data->getMany();
 
-        if (count($this->customfilters) > 0) {
-            foreach ($this->customfilters as $key => $value) {
-                $data = $this->filterBy($data, $value[0], $value[1]);
+        if (count($submissionFilters) > 0) {
+            foreach ($submissionFilters as $customFilter) {
+                $data = $this->filterBy($data, $customFilter[0], $customFilter[1]);
             }
-            $this->customfilters = [];
         }
+        $this->customfilters = [];
 
         $ids = [];
         foreach ($data as $obj) {
-            $obj = (array)$obj;
-            $ids[] = $obj['_data']['id'];
+            if (is_object($obj) && method_exists($obj, 'getId')) {
+                $ids[] = $obj->getId();
+                continue;
+            }
+
+            $submission = (array) $obj;
+            $submissionId = $submission['_data']['id'] ?? $submission['id'] ?? null;
+            if ($submissionId !== null) {
+                $ids[] = $submissionId;
+            }
         }
 
-        $data = [];
+        $data = Repo::reviewAssignment()
+            ->getCollector()
+            ->filterByContextIds([$contextId])
+            ->filterBySubmissionIds($ids)
+            ->getMany();
 
-        foreach ($ids as $id) {
-            $data[] = $data[] = Repo::reviewAssignment()->get($id);
+        foreach ($reviewYearFilters as $yearFilter) {
+            $years = array_map('trim', explode(',', (string) $yearFilter[1]));
+            $filteredReviews = [];
+
+            foreach ($data as $review) {
+                $lastModified = $review->getLastModified();
+                if ($lastModified !== null && in_array(substr((string) $lastModified, 0, 4), $years, true)) {
+                    $filteredReviews[] = $review;
+                }
+            }
+
+            $data = $filteredReviews;
         }
 
         if ($fromyaml == null) {
